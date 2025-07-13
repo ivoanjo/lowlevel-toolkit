@@ -11,4 +11,4 @@ def run_benchmark(config_name)
   end
 end
 
-run_benchmark("")
+run_benchmark(ENV['CONFIG'] || '')
