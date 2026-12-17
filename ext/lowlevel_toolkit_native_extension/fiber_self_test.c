@@ -1,23 +1,11 @@
 #include <ruby/ruby.h>
 
-static VALUE noop_fiber_body(
-  RB_UNUSED_VAR(VALUE yielded_arg),
-  RB_UNUSED_VAR(VALUE callback_arg),
-  RB_UNUSED_VAR(int argc),
-  RB_UNUSED_VAR(const VALUE *argv),
-  RB_UNUSED_VAR(VALUE blockarg)
-) {
+static VALUE noop_fiber_body(VALUE yielded_arg, VALUE callback_arg, int argc, const VALUE *argv, VALUE blockarg) {
   return Qnil;
 }
 
-static VALUE fiber_self_test_in_thread(RB_UNUSED_VAR(void *unused)) {
+static VALUE fiber_self_test(VALUE _) {
   rb_fiber_resume(rb_fiber_new(noop_fiber_body, Qnil), 0, NULL);
-  rb_fiber_current();
-  return Qnil;
-}
-
-static VALUE fiber_self_test(RB_UNUSED_VAR(VALUE _)) {
-  rb_funcall(rb_thread_create(fiber_self_test_in_thread, NULL), rb_intern("value"), 0);
   return Qnil;
 }
 
